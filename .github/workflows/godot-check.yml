@@ -1,0 +1,35 @@
+name: Godot project validation
+
+on:
+  push:
+    branches:
+      - godot-migration
+    paths:
+      - "GodotPort/**"
+      - ".github/workflows/godot-check.yml"
+  pull_request:
+    branches:
+      - godot-migration
+    paths:
+      - "GodotPort/**"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.3
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip -O godot.zip
+          unzip -q godot.zip -d godot-bin
+          chmod +x godot-bin/Godot_v4.3-stable_linux.x86_64
+          sudo mv godot-bin/Godot_v4.3-stable_linux.x86_64 /usr/local/bin/godot
+
+      - name: Import project and validate resources
+        run: godot --headless --editor --path GodotPort --quit
+
+      - name: Run project headlessly
+        run: godot --headless --path GodotPort --quit-after 3
