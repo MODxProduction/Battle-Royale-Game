@@ -1,24 +1,34 @@
 # Last Stand — Godot 4 migration
 
-The original Unity source remains intact at the repository root. The replacement is being built separately in this folder using Godot 4 and GDScript, so the eventual Android build will not require Unity licensing.
+The original Unity source remains intact at the repository root. The replacement is being rebuilt separately in this folder with Godot 4 and GDScript. The Godot Android export does not require a Unity account or Unity license.
 
-## Current migration milestone
+## Implemented in this prototype
 
-- [x] Isolated Godot 4 project using the mobile-friendly Compatibility renderer
-- [x] Main menu with a working prototype launch button
-- [x] First 3D gameplay test scene with a controllable third-person capsule and camera
-- [x] On-screen virtual joystick and jump button wired into player movement
-- [x] GitHub Actions workflow to import and validate the Godot project
-- [ ] Import and validate original 3D models, maps, materials, animations, and audio
-- [ ] Recreate the actual player controller, camera look, and complete mobile controls
-- [ ] Port weapons, aiming, damage, health, inventory, and loot
+- [x] Separate Godot 4 project using the mobile Compatibility renderer
+- [x] Main menu and prototype gameplay scene
+- [x] Third-person CharacterBody3D movement, keyboard input and virtual joystick
+- [x] Jump button and keyboard jump
+- [x] Desktop right-mouse camera look and mobile touch-drag camera look
+- [x] Hitscan shooting prototype (F key / FIRE button)
+- [x] Training target with 100 HP and 25 damage per hit
+- [x] Automated headless project validation
+- [x] Selected original FBX and audio source assets staged for Godot import by a helper script
+
+## Migration still in progress
+
+- [ ] Validate imported character mesh, rig, materials, and animation retargeting in Godot
+- [ ] Replace the temporary capsule with the validated original character model
+- [ ] Port weapon models, recoil, reload, ammo, inventory, loot and damage feedback
+- [ ] Rebuild the original map, terrain, props, and environment materials
 - [ ] Rebuild lobby, teams, matchmaking/LAN multiplayer
 - [ ] Rebuild AI bots and navigation
 - [ ] Rebuild safe-zone, match flow, and results
-- [ ] Add Android export preset, build APK in GitHub Actions, and test on device
+- [ ] Export and install a debug APK on a real Android device
 
-## Important compatibility note
+## Asset handling
 
-Unity scenes, prefabs, MonoBehaviours, Mirror networking, JUTPS components, URP materials, and Unity physics are not directly executable in Godot. The migration recreates those systems. Some Unity-native asset formats also need conversion or reimporting before Godot can use them.
+Run `python3 GodotPort/tools/prepare_assets.py` from the repository root. It copies a small, explicit set of original FBX/audio files into `GodotPort/assets/source_imports` without modifying or moving the Unity originals. The FBX files are source assets only until their Godot imports, material links, skeletons, and animations are checked.
 
-This is an early prototype, not a completed conversion or release APK. The GitHub Actions validation workflow has been added but must pass before treating the project as validated. Keep the original project untouched until each migrated system has been tested against the source behavior.
+## Compatibility note
+
+Unity scenes, prefabs, MonoBehaviours, Mirror networking, JUTPS components, URP materials, and Unity physics are not directly executable in Godot. The gameplay systems must be recreated and tested. This branch is an incremental port, not an exact completed conversion or release APK.
