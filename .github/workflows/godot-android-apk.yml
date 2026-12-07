@@ -1,0 +1,68 @@
+name: Godot Android APK
+
+on:
+  push:
+    branches:
+      - godot-migration
+    paths:
+      - "GodotPort/**"
+      - ".github/workflows/godot-android-apk.yml"
+  workflow_dispatch:
+
+jobs:
+  android-debug:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Stage selected original game assets
+        run: python3 GodotPort/tools/prepare_assets.py
+
+      - name: Install Godot 4.3 and Android export templates
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip -O godot.zip
+          unzip -q godot.zip -d godot-bin
+          chmod +x godot-bin/Godot_v4.3-stable_linux.x86_64
+          sudo mv godot-bin/Godot_v4.3-stable_linux.x86_64 /usr/local/bin/godot
+          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz -O templates.tpz
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.3.stable"
+          unzip -q templates.tpz -d "$HOME/.local/share/godot/export_templates/4.3.stable"
+
+      - name: Create temporary debug signing key
+        working-directory: GodotPort
+        run: |
+          keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Import and validate project
+        run: godot --headless --editor --path GodotPort --quit
+
+      - name: Export Android debug APK
+        env:
+          ANDROID_HOME: ${{ env.ANDROID_HOME }}
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
+        run: |
+          mkdir -p GodotPort/build
+          godot --headless --path GodotPort --export-debug "Android" GodotPort/build/LastStand-debug.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LastStand-Android-debug
+          path: GodotPort/build/LastStand-debug.apk
+          if-no-files-found: error
+          retention-days: 14
