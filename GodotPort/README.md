@@ -1,23 +1,22 @@
 # Last Stand — Godot 4 migration
 
-This folder is a clean Godot 4 migration target. The original Unity project under `Assets/`, `Packages/`, and `ProjectSettings/` is intentionally preserved.
+The original Unity source remains intact at the repository root. The replacement is being built separately in this folder using Godot 4 and GDScript, so the eventual Android build will not require Unity licensing.
 
-## Current status
+## Current migration milestone
 
-- [x] Create isolated migration branch and Godot project configuration
-- [ ] Rebuild menu and settings UI
-- [ ] Rebuild player controller, camera, and mobile touch controls
-- [ ] Port combat, weapons, health, inventory, and loot
-- [ ] Port lobby, teams, and LAN multiplayer
-- [ ] Port AI bots and navigation
-- [ ] Port shrinking safe zone and match result tracking
-- [ ] Import and validate map, character, animation, audio, and UI assets
-- [ ] Android export and device testing
+- [x] Isolated Godot 4 project using the mobile-friendly Compatibility renderer
+- [x] Main menu with a working prototype launch button
+- [x] First 3D gameplay test scene with a controllable third-person capsule, camera, ground collision, and keyboard movement
+- [ ] Import and validate original 3D models, maps, materials, animations, and audio
+- [ ] Recreate the actual player controller and mobile touch controls
+- [ ] Port weapons, aiming, damage, health, inventory, and loot
+- [ ] Rebuild lobby, teams, matchmaking/LAN multiplayer
+- [ ] Rebuild AI bots and navigation
+- [ ] Rebuild safe-zone, match flow, and results
+- [ ] Add Android export preset, build APK in GitHub Actions, and test on device
 
-## Important
+## Important compatibility note
 
-This is a migration scaffold, not a playable replacement yet. Unity scenes, prefabs, MonoBehaviours, Mirror networking, JUTPS controller components, URP materials, and Unity physics cannot be made runnable in Godot by copying or renaming files. They must be recreated and tested against the original game behavior.
+Unity scenes, prefabs, MonoBehaviours, Mirror networking, JUTPS components, URP materials, and Unity physics are not directly executable in Godot. The migration recreates those systems. Some Unity-native asset formats also need conversion to portable formats such as glTF/GLB, PNG, WAV, and OGG before Godot can import them.
 
-## Migration strategy
-
-Implement features in small vertical slices and keep the Unity source intact until the Godot version passes equivalent tests. Use Godot GDScript and built-in Godot systems to avoid a Unity Editor/license dependency in the final Android build.
+This is an early playable-engine prototype, not a completed conversion or release APK. Keep the original project untouched until each migrated system has been validated.
