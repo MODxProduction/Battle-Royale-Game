@@ -1,6 +1,8 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/virtual_joystick.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="3"]
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(80, 1, 80)
@@ -64,7 +66,39 @@ current = true
 [node name="Hint" type="Label" parent="HUD"]
 offset_left = 20.0
 offset_top = 20.0
-offset_right = 650.0
+offset_right = 720.0
 offset_bottom = 55.0
 theme_override_font_sizes/font_size = 18
-text = "PROTOTYPE  |  WASD / Arrow keys to move"
+text = "PROTOTYPE  |  WASD / Arrow keys or left joystick"
+
+[node name="MobileControls" type="Control" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="Joystick" type="Control" parent="HUD/MobileControls"]
+anchors_preset = 0
+offset_left = 34.0
+offset_top = -194.0
+offset_right = 194.0
+offset_bottom = -34.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+script = ExtResource("2")
+
+[node name="JumpButton" type="Button" parent="HUD/MobileControls"]
+anchors_preset = 8
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -138.0
+offset_top = -126.0
+offset_right = -34.0
+offset_bottom = -22.0
+text = "JUMP"
+theme_override_font_sizes/font_size = 18
