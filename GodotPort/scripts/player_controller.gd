@@ -34,7 +34,8 @@ func _physics_process(delta: float) -> void:
     move_and_slide()
 
 func _unhandled_input(event: InputEvent) -> void:
-    if event.is_action_pressed("fire") and not event.is_echo():
+    var is_key_repeat := event is InputEventKey and (event as InputEventKey).echo
+    if event.is_action_pressed("fire") and not is_key_repeat:
         shoot()
 
 func _on_joystick_changed(value: Vector2) -> void:
