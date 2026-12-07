@@ -6,12 +6,15 @@ extends CharacterBody3D
 @export var look_sensitivity: float = 0.0035
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
+@onready var joystick: Control = get_node_or_null("../HUD/MobileControls/Joystick")
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var mobile_input := Vector2.ZERO
 
 func _ready() -> void:
     add_to_group("player")
+    if joystick and joystick.has_signal("value_changed"):
+        joystick.value_changed.connect(_on_joystick_changed)
 
 func _physics_process(delta: float) -> void:
     var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -31,7 +34,7 @@ func _physics_process(delta: float) -> void:
     move_and_slide()
 
 func _unhandled_input(event: InputEvent) -> void:
-    if event.is_action_pressed("fire"):
+    if event.is_action_pressed("fire") and not event.is_echo():
         shoot()
 
 func _on_joystick_changed(value: Vector2) -> void:
