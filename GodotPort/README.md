@@ -6,9 +6,11 @@ The original Unity source remains intact at the repository root. The replacement
 
 - [x] Isolated Godot 4 project using the mobile-friendly Compatibility renderer
 - [x] Main menu with a working prototype launch button
-- [x] First 3D gameplay test scene with a controllable third-person capsule, camera, ground collision, and keyboard movement
+- [x] First 3D gameplay test scene with a controllable third-person capsule and camera
+- [x] On-screen virtual joystick and jump button wired into player movement
+- [x] GitHub Actions workflow to import and validate the Godot project
 - [ ] Import and validate original 3D models, maps, materials, animations, and audio
-- [ ] Recreate the actual player controller and mobile touch controls
+- [ ] Recreate the actual player controller, camera look, and complete mobile controls
 - [ ] Port weapons, aiming, damage, health, inventory, and loot
 - [ ] Rebuild lobby, teams, matchmaking/LAN multiplayer
 - [ ] Rebuild AI bots and navigation
@@ -17,6 +19,6 @@ The original Unity source remains intact at the repository root. The replacement
 
 ## Important compatibility note
 
-Unity scenes, prefabs, MonoBehaviours, Mirror networking, JUTPS components, URP materials, and Unity physics are not directly executable in Godot. The migration recreates those systems. Some Unity-native asset formats also need conversion to portable formats such as glTF/GLB, PNG, WAV, and OGG before Godot can import them.
+Unity scenes, prefabs, MonoBehaviours, Mirror networking, JUTPS components, URP materials, and Unity physics are not directly executable in Godot. The migration recreates those systems. Some Unity-native asset formats also need conversion or reimporting before Godot can use them.
 
-This is an early playable-engine prototype, not a completed conversion or release APK. Keep the original project untouched until each migrated system has been validated.
+This is an early prototype, not a completed conversion or release APK. The GitHub Actions validation workflow has been added but must pass before treating the project as validated. Keep the original project untouched until each migrated system has been tested against the source behavior.
