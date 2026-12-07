@@ -1,8 +1,9 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/virtual_joystick.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/training_target.gd" id="4"]
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(80, 1, 80)
@@ -23,6 +24,16 @@ height = 1.9
 
 [sub_resource type="StandardMaterial3D" id="PlayerMaterial"]
 albedo_color = Color(0.12, 0.48, 0.82, 1)
+
+[sub_resource type="SphereShape3D" id="TargetShape"]
+radius = 0.8
+
+[sub_resource type="SphereMesh" id="TargetMesh"]
+radius = 0.8
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="TargetMaterial"]
+albedo_color = Color(0.82, 0.18, 0.12, 1)
 
 [node name="PrototypeMatch" type="Node3D"]
 
@@ -53,7 +64,7 @@ material_override = SubResource("PlayerMaterial")
 
 [node name="CameraPivot" type="Node3D" parent="Player"]
 position = Vector3(0, 1.3, 0)
-rotation = Vector3(-0.2, 0, 0)
+rotation = Vector3(-0.05, 0, 0)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraPivot"]
 spring_length = 5.0
@@ -61,15 +72,47 @@ spring_length = 5.0
 [node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D"]
 current = true
 
+[node name="TrainingTarget" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.2, -14)
+script = ExtResource("4")
+
+[node name="TargetCollision" type="CollisionShape3D" parent="TrainingTarget"]
+shape = SubResource("TargetShape")
+
+[node name="TargetMesh" type="MeshInstance3D" parent="TrainingTarget"]
+mesh = SubResource("TargetMesh")
+material_override = SubResource("TargetMaterial")
+
+[node name="TargetLabel" type="Label3D" parent="TrainingTarget"]
+position = Vector3(0, 1.2, 0)
+text = "TRAINING TARGET  |  100 HP"
+font_size = 32
+outline_size = 8
+
 [node name="HUD" type="CanvasLayer" parent="."]
 
 [node name="Hint" type="Label" parent="HUD"]
 offset_left = 20.0
 offset_top = 20.0
-offset_right = 720.0
+offset_right = 900.0
 offset_bottom = 55.0
 theme_override_font_sizes/font_size = 18
-text = "PROTOTYPE  |  WASD / Arrow keys or left joystick"
+text = "MOVE: WASD / JOYSTICK   LOOK: RIGHT-DRAG / SWIPE   FIRE: F / BUTTON"
+
+[node name="Crosshair" type="Label" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -18.0
+offset_right = 12.0
+offset_bottom = 18.0
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 28
 
 [node name="MobileControls" type="Control" parent="HUD"]
 anchors_preset = 15
@@ -101,4 +144,17 @@ offset_top = -126.0
 offset_right = -34.0
 offset_bottom = -22.0
 text = "JUMP"
+theme_override_font_sizes/font_size = 18
+
+[node name="FireButton" type="Button" parent="HUD/MobileControls"]
+anchors_preset = 8
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -270.0
+offset_top = -112.0
+offset_right = -166.0
+offset_bottom = -8.0
+text = "FIRE"
 theme_override_font_sizes/font_size = 18
