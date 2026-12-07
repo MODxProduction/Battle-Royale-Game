@@ -47,13 +47,13 @@ horizontal_alignment = 1
 
 [node name="Status" type="Label" parent="Center/Content"]
 layout_mode = 2
-text = "Godot migration prototype — gameplay systems are being rebuilt."
+text = "GODOT PORT  |  MOBILE CONTROLS TEST BUILD"
 horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="Center/Content"]
 custom_minimum_size = Vector2(260, 52)
 layout_mode = 2
-text = "START (COMING SOON)"
+text = "ENTER TEST RANGE"
 
 [node name="SettingsButton" type="Button" parent="Center/Content"]
 custom_minimum_size = Vector2(260, 48)
@@ -62,5 +62,5 @@ text = "SETTINGS (COMING SOON)"
 
 [node name="Footer" type="Label" parent="Center/Content"]
 layout_mode = 2
-text = "Original Unity project preserved separately"
+text = "Unity source preserved separately  •  Godot migration in progress"
 horizontal_alignment = 1
