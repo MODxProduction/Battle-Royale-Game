@@ -36,18 +36,18 @@ alignment = 1
 [node name="Title" type="Label" parent="Center/Content"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 42
-text = "LAST STAND"
+text = "MODx OLD FF"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="Center/Content"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "CO-OP SURVIVAL SHOOTER"
+text = "OFFLINE BATTLE ROYALE TEST BUILD"
 horizontal_alignment = 1
 
 [node name="Status" type="Label" parent="Center/Content"]
 layout_mode = 2
-text = "GODOT PORT  |  MOBILE CONTROLS TEST BUILD"
+text = "GODOT ANDROID PORT  |  ARM64"
 horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="Center/Content"]
@@ -62,5 +62,5 @@ text = "SETTINGS (COMING SOON)"
 
 [node name="Footer" type="Label" parent="Center/Content"]
 layout_mode = 2
-text = "Unity source preserved separately  •  Godot migration in progress"
+text = "Offline prototype • AI opponents • Mobile controls"
 horizontal_alignment = 1
