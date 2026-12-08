@@ -43,3 +43,18 @@ The workflow runs `python3 GodotPort/tools/prepare_assets.py` from the repositor
 ## Important compatibility note
 
 Unity scenes, prefabs, MonoBehaviours, Mirror networking, Unity physics, and Unity-specific materials do not execute directly in Godot. Those systems must be recreated and validated in Godot. The current branch is a working prototype and incremental port, not an exact completed conversion of every Unity feature.
+
+## Original Unity scene migration audit
+
+The Android workflow now checks out the original `Assets/Scenes/` and `Assets/Forest/`
+source folders in addition to the selected character, weapon and animation assets.
+Before export it runs `tools/audit_original_scene.py`, which audits the original
+`GameScene.unity`, `LobbyScene.unity`, and `MenuScene.unity` files, resolves
+available Unity GUID dependencies, and preserves source scene YAML plus the original
+forest TerrainData under `assets/unity_source_reference/` for conversion work.
+
+**Important:** this is a source-audit and asset-preservation step, not a claim that
+Unity scenes or TerrainData have already been converted into playable Godot scenes.
+Unity Terrain, prefab instances, custom ForestRenderer components, materials and
+MonoBehaviour logic still need explicit Godot reconstruction and validation. The
+placeholder prototype must not be described as the finished original-map port.
