@@ -8,7 +8,8 @@ const WEAPON_PATHS := {
 }
 
 func _ready() -> void:
-    var path: String = WEAPON_PATHS.get(weapon_type, WEAPON_PATHS["UMP5"])
+    var selected := String(GameSession.selected_weapon)
+    var path: String = WEAPON_PATHS.get(selected, WEAPON_PATHS.get(weapon_type, WEAPON_PATHS["UMP5"]))
     if not ResourceLoader.exists(path):
         return
     var packed := load(path) as PackedScene
