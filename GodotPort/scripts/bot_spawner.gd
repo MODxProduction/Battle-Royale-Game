@@ -18,5 +18,9 @@ func _spawn_bots() -> void:
             continue
         var angle := TAU * float(index) / maxf(float(count), 1.0) + randf_range(-0.2, 0.2)
         var radius := randf_range(spawn_radius_min, spawn_radius_max)
-        bot.position = player.position + Vector3(cos(angle) * radius, 1.0, sin(angle) * radius)
+        bot.position = Vector3(
+            player.position.x + cos(angle) * radius,
+            player.position.y,
+            player.position.z + sin(angle) * radius
+        )
         add_child(bot)
