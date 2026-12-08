@@ -2,32 +2,36 @@
 
 The original Unity source remains intact at the repository root. The replacement is being rebuilt separately in this folder with Godot 4 and GDScript. Android export uses Godot's Android templates and does not require a Unity account or Unity license.
 
-## Implemented in this prototype
+## Working prototype systems
 
 - [x] Separate Godot 4 project using the mobile Compatibility renderer
-- [x] Main menu and prototype gameplay scene
-- [x] Third-person CharacterBody3D movement, keyboard input and virtual joystick
+- [x] Main menu and 3D test-range scene
+- [x] Third-person movement, keyboard input and virtual joystick
 - [x] Jump button and keyboard jump
 - [x] Desktop right-mouse camera look and mobile touch-drag camera look
-- [x] Training-range target for basic interaction testing
-- [x] Mobile pause button, pause overlay, resume, and return-to-main-menu flow
-- [x] Automated headless project validation
-- [x] Neutral character and audio source references staged outside the active Godot project
-- [x] Android debug APK workflow with generated temporary signing key
+- [x] Raycast shooting against the training target
+- [x] Magazine ammo, reserve ammo, fire cadence and reload timer
+- [x] Health and ammo HUD with player damage/knockout hooks
+- [x] Mobile fire, reload, jump and pause controls
+- [x] Pause overlay, resume, and return-to-main-menu flow
+- [x] Headless Godot project validation
+- [x] Selected original character/audio source references staged outside the active Godot project
+- [x] Android debug export workflow with a temporary CI signing key
 
-## Migration still in progress
+## Still to rebuild and verify
 
-- [ ] Validate imported character mesh, rig, materials, and animation retargeting in Godot
-- [ ] Replace the temporary capsule with the validated original character model
-- [ ] Rebuild original environment, terrain, map props, and materials
-- [ ] Rebuild lobby, teams, matchmaking and multiplayer
-- [ ] Rebuild non-player character navigation and match flow
-- [ ] Complete inventory, item pickup, player status and results UI
-- [ ] Verify the exported APK by installing and testing it on a real Android device
+- [ ] Import and validate the original character mesh, skeleton, materials, and animation retargeting
+- [ ] Replace the temporary capsule player and sphere target with real game models
+- [ ] Rebuild the original map, terrain, props, and environment materials
+- [ ] Rebuild original weapon models, recoil, reload animations, hit effects, and weapon switching
+- [ ] Rebuild AI navigation and bot combat
+- [ ] Rebuild inventory, loot, armor, healing, and full match UI
+- [ ] Rebuild lobby, teams, matchmaking, multiplayer networking, safe zone, and match results
+- [ ] Complete a successful Android APK export and install/run it on a physical Android device
 
 ## Asset handling
 
-Run `python3 GodotPort/tools/prepare_assets.py` from the repository root. It copies the neutral character source and menu/game audio into `.godot-migration-source/`, outside the active Godot project. This avoids importing FBX files whose texture dependencies have not yet been verified. Unity originals remain untouched. A source model should only be moved into `GodotPort/assets/` after its materials, textures, skeleton, and animations have been checked.
+Run `python3 GodotPort/tools/prepare_assets.py` from the repository root. It copies selected source files into `.godot-migration-source/`, outside the active Godot project. This avoids importing FBX files whose texture dependencies have not yet been verified. Unity originals remain untouched.
 
 ## Compatibility note
 
