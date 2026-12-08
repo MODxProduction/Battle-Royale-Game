@@ -18,6 +18,10 @@ func _ready() -> void:
     if fire_button:
         fire_button.pressed.connect(_fire_pressed)
 
+    var reload_button := get_node_or_null("ReloadButton") as Button
+    if reload_button:
+        reload_button.pressed.connect(_reload_pressed)
+
     var pause_button := get_node_or_null("PauseButton") as Button
     if pause_button:
         pause_button.pressed.connect(_pause_pressed)
@@ -54,6 +58,10 @@ func _jump_up() -> void:
 func _fire_pressed() -> void:
     if _player and _player.has_method("shoot"):
         _player.shoot()
+
+func _reload_pressed() -> void:
+    if _player and _player.has_method("reload_weapon"):
+        _player.reload_weapon()
 
 func _pause_pressed() -> void:
     if _pause_menu and _pause_menu.has_method("pause_game"):
