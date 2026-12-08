@@ -1,10 +1,11 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/virtual_joystick.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/training_target.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/pause_menu.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/game_hud.gd" id="6"]
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(80, 1, 80)
@@ -91,6 +92,7 @@ font_size = 32
 outline_size = 8
 
 [node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("6")
 
 [node name="Hint" type="Label" parent="HUD"]
 offset_left = 20.0
@@ -100,20 +102,32 @@ offset_bottom = 55.0
 theme_override_font_sizes/font_size = 18
 text = "MOVE: WASD / JOYSTICK   LOOK: RIGHT-DRAG / SWIPE   FIRE: F / BUTTON"
 
-[node name="Crosshair" type="Label" parent="HUD"]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -12.0
-offset_top = -18.0
-offset_right = 12.0
-offset_bottom = 18.0
-text = "+"
-horizontal_alignment = 1
-vertical_alignment = 1
-theme_override_font_sizes/font_size = 28
+[node name="Stats" type="Control" parent="HUD"]
+offset_left = 20.0
+offset_top = 64.0
+offset_right = 340.0
+offset_bottom = 176.0
+mouse_filter = 2
+
+[node name="HealthLabel" type="Label" parent="HUD/Stats"]
+offset_right = 300.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 22
+text = "HP  100 / 100"
+
+[node name="AmmoLabel" type="Label" parent="HUD/Stats"]
+offset_top = 34.0
+offset_right = 300.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 22
+text = "AMMO  30 / 120"
+
+[node name="StatusLabel" type="Label" parent="HUD/Stats"]
+offset_top = 70.0
+offset_right = 340.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 16
+text = "LAST STAND  |  TEST RANGE"
 
 [node name="MobileControls" type="Control" parent="HUD"]
 anchors_preset = 15
@@ -159,6 +173,19 @@ offset_right = -166.0
 offset_bottom = -8.0
 text = "FIRE"
 theme_override_font_sizes/font_size = 18
+
+[node name="ReloadButton" type="Button" parent="HUD/MobileControls"]
+anchors_preset = 8
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -138.0
+offset_top = -184.0
+offset_right = -34.0
+offset_bottom = -132.0
+text = "RELOAD"
+theme_override_font_sizes/font_size = 15
 
 [node name="PauseButton" type="Button" parent="HUD/MobileControls"]
 anchors_preset = 1
