@@ -1,12 +1,12 @@
 extends Control
 
-const MATCH_SCENE := "res://scenes/prototype_match.tscn"
+const MATCH_SCENE := "res://scenes/lobby.tscn"
 
 func _ready() -> void:
     var start_button := get_node_or_null("Center/Content/StartButton") as Button
     var settings_button := get_node_or_null("Center/Content/SettingsButton") as Button
     if start_button:
-        start_button.text = "PLAY PROTOTYPE"
+        start_button.text = "PLAY"
         start_button.disabled = false
         start_button.pressed.connect(_start_game)
     if settings_button:
