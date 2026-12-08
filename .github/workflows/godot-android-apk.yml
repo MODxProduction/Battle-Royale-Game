@@ -28,24 +28,47 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: "12266719"
+          packages: platform-tools
+          accept-android-sdk-licenses: true
 
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmdline-tools;latest" "cmake;3.10.2.4988404" "ndk;23.2.8568313"
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
+          sdkmanager --list_installed
 
       - name: Stage selected original game assets
         run: python3 GodotPort/tools/prepare_assets.py
 
       - name: Install Godot 4.3 and Android export templates
+        shell: bash
         run: |
+          set -euo pipefail
           wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip -O godot.zip
           unzip -q godot.zip -d godot-bin
           chmod +x godot-bin/Godot_v4.3-stable_linux.x86_64
           sudo mv godot-bin/Godot_v4.3-stable_linux.x86_64 /usr/local/bin/godot
+
           wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz -O templates.tpz
-          mkdir -p "$HOME/.local/share/godot/export_templates/4.3.stable"
-          unzip -q templates.tpz -d "$HOME/.local/share/godot/export_templates/4.3.stable"
+          mkdir -p "$RUNNER_TEMP/godot-templates"
+          unzip -q templates.tpz -d "$RUNNER_TEMP/godot-templates"
+
+          TEMPLATE_SOURCE="$(find "$RUNNER_TEMP/godot-templates" -type f -name android_debug.apk -print -quit)"
+          if [ -z "$TEMPLATE_SOURCE" ]; then
+            echo "Godot Android debug export template was not found in the archive."
+            find "$RUNNER_TEMP/godot-templates" -maxdepth 3 -type f -print
+            exit 1
+          fi
+          TEMPLATE_DIR="$(dirname "$TEMPLATE_SOURCE")"
+          TEMPLATE_DEST="$HOME/.local/share/godot/export_templates/4.3.stable"
+          mkdir -p "$TEMPLATE_DEST"
+          cp -a "$TEMPLATE_DIR/." "$TEMPLATE_DEST/"
+          printf '4.3.stable\n' > "$TEMPLATE_DEST/version.txt"
+          test -s "$TEMPLATE_DEST/android_debug.apk"
+          test -s "$TEMPLATE_DEST/android_release.apk"
+          godot --version
 
       - name: Create temporary debug signing key
         run: |
@@ -72,6 +95,7 @@ jobs:
         run: |
           mkdir -p GodotPort/build
           godot --headless --path GodotPort --export-debug "Android" GodotPort/build/LastStand-debug.apk
+          test -s GodotPort/build/LastStand-debug.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
