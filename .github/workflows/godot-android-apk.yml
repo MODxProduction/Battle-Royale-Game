@@ -141,7 +141,7 @@ jobs:
           path.write_text(data)
           PY
           mkdir -p GodotPort/build
-          godot --headless --verbose --path GodotPort --export-debug "Android" GodotPort/build/LastStand-debug.apk
+          godot --headless --verbose --path GodotPort --export-debug "Android" build/LastStand-debug.apk
           test -s GodotPort/build/LastStand-debug.apk
           file GodotPort/build/LastStand-debug.apk
           sha256sum GodotPort/build/LastStand-debug.apk
