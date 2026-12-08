@@ -24,6 +24,19 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            GodotPort/
+            Assets/Audio/Music/
+            Assets/Other Packs/Julhiecio TPS Controller/Demos/Models/Characters/JU Mannequin/
+            Assets/Other Packs/Julhiecio TPS Controller/Demos/Models/Items/Weapons Models/Guns/UMP/
+            Assets/Other Packs/Julhiecio TPS Controller/Demos/Models/Items/Weapons Models/Guns/Shotgun/
+            Assets/Other Packs/Julhiecio TPS Controller/Demos/Models/Items/Weapons Models/Guns/Barret M82/Model/
+            Assets/Other Packs/Julhiecio TPS Controller/Demos/Models/Shooting Target Model/
+            Assets/Other Packs/Julhiecio TPS Controller/Animations/Humanoid Animations/Idle Animations/
+            Assets/Other Packs/Julhiecio TPS Controller/Animations/Humanoid Animations/Running Animations/Armed/
+            Assets/Other Packs/Julhiecio TPS Controller/Animations/Humanoid Animations/Walk Animations/Armed/
+          sparse-checkout-cone-mode: true
 
       - name: Stage selected original Unity assets
         run: python3 GodotPort/tools/prepare_assets.py
