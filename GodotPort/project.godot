@@ -41,7 +41,10 @@ reload={
 "events": [Object(InputEventKey,"physical_keycode":82)]
 }
 
-[autoload]\nGameSession="*res://scripts/game_session.gd"\n\n[rendering]
+[autoload]
+GameSession="*res://scripts/game_session.gd"
+
+[rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/default_filters/use_nearest_mipmap_filter=false
