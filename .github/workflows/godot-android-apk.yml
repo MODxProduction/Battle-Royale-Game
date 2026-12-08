@@ -35,9 +35,9 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses
           sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
-          sdkmanager --list_installed
+          test -d "$ANDROID_HOME/platforms/android-34"
+          test -d "$ANDROID_HOME/build-tools/34.0.0"
 
       - name: Stage selected original game assets
         run: python3 GodotPort/tools/prepare_assets.py
