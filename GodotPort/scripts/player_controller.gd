@@ -30,6 +30,9 @@ var is_knocked_out := false
 
 func _ready() -> void:
     add_to_group("player")
+    var body_mesh := get_node_or_null("BodyMesh") as MeshInstance3D
+    if body_mesh:
+        body_mesh.visible = false
     current_health = maximum_health
     magazine_ammo = magazine_size
     reserve_ammo = starting_reserve_ammo
@@ -54,7 +57,7 @@ func _physics_process(delta: float) -> void:
     if input_dir == Vector2.ZERO:
         input_dir = mobile_input
 
-    var direction := camera_pivot.global_transform.basis.x * input_dir.x + -camera_pivot.global_transform.basis.z * input_dir.y
+    var direction := camera_pivot.global_transform.basis.x * input_dir.x + camera_pivot.global_transform.basis.z * input_dir.y
     direction.y = 0.0
     direction = direction.normalized()
     velocity.x = move_toward(velocity.x, direction.x * move_speed, acceleration * delta)
