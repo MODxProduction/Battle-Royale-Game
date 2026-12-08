@@ -52,7 +52,7 @@ func _load_original_animations() -> void:
             for library_name in source_player.get_animation_library_list():
                 var source_library := source_player.get_animation_library(library_name)
                 if source_library:
-                    var target_name := "source_" + state + "_" + String(library_name)
+                    var target_name: String = "source_" + String(state) + "_" + String(library_name)
                     if animation_player.has_animation_library(target_name):
                         animation_player.remove_animation_library(target_name)
                     animation_player.add_animation_library(target_name, source_library.duplicate(true))
