@@ -33,6 +33,8 @@ func _load_original_model() -> void:
     model.name = "OriginalJUMannequin"
     add_child(model)
     animation_player = _find_animation_player(model)
+    if animation_player:
+        animation_player.root_node = animation_player.get_path_to(model)
 
 func _load_original_animations() -> void:
     if animation_player == null:
