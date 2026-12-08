@@ -1,53 +1,45 @@
-# Last Stand — Godot 4 migration
+# MODx OLD FF — Godot Android port
 
-The original Unity source remains intact at the repository root. The replacement is being rebuilt separately in this folder with Godot 4 and GDScript. Android export uses Godot's Android templates and does not require a Unity account or Unity license.
+This branch contains a separate Godot 4.3 Android implementation. The original Unity project and its assets remain preserved on `main`; this Godot branch does not require a Unity editor or Unity license to build its Android APK.
 
-## Working prototype systems
+## Implemented in the current prototype
 
-- [x] Separate Godot 4 project using the mobile Compatibility renderer
-- [x] Main menu and 3D test-range scene
-- [x] Third-person movement, keyboard input and virtual joystick
-- [x] Jump button and keyboard jump
-- [x] Desktop right-mouse camera look and mobile touch-drag camera look
-- [x] Raycast shooting against the training target
-- [x] Magazine ammo, reserve ammo, fire cadence and reload timer
-- [x] Health and ammo HUD with player damage/knockout hooks
-- [x] Mobile fire, reload, jump and pause controls
-- [x] Pause overlay, resume, and return-to-main-menu flow
-- [x] Headless Godot project validation
-- [x] Selected original character/audio source references staged outside the active Godot project
-- [x] Android debug export workflow with a temporary CI signing key
+- Godot 4 project using the mobile GL Compatibility renderer
+- Main menu and offline match lobby
+- AI opponent count selection (0–24) and Easy / Normal / Hard difficulty
+- Weapon selection: UMP5, Benelli M4, and Sniper M82
+- Third-person movement, camera look, jump, virtual joystick, and touch controls
+- Fire, raycast hit detection, magazine/reserve ammo, reload timer, health, and knockout state
+- AI bots that detect the player, approach, strafe, and fire
+- Health/ammo HUD, pause menu, and return-to-menu flow
+- CI validation and Android ARM64 debug APK export
+- Selected source character, weapon, animation, and audio FBX/texture files staged into the Godot project by the CI asset-preparation script
 
-## Still to rebuild and verify
+## Current verified build
 
-- [ ] Import and validate the original character mesh, skeleton, materials, and animation retargeting
-- [ ] Replace the temporary capsule player and sphere target with real game models
-- [ ] Rebuild the original map, terrain, props, and environment materials
-- [ ] Rebuild original weapon models, recoil, reload animations, hit effects, and weapon switching
-- [ ] Rebuild AI navigation and bot combat
-- [ ] Rebuild inventory, loot, armor, healing, and full match UI
-- [ ] Rebuild lobby, teams, matchmaking, multiplayer networking, safe zone, and match results
-- [ ] Complete a successful Android APK export and install/run it on a physical Android device
+The `Godot Android APK` workflow completed successfully on 2026-12-08 for commit `60a117ec4606977055b93f3d7a1960d8c2a5d808`. It uploaded the `LastStand-Android-debug` artifact. This confirms the APK export pipeline works; it does not confirm installation or gameplay on a physical phone.
 
-## Asset handling
+The next push updates the Android package identity to `com.modx.oldff`, app label to `MODx OLD FF`, and version to `0.2.0` and will trigger a fresh build.
 
-Run `python3 GodotPort/tools/prepare_assets.py` from the repository root. It copies selected source files into `.godot-migration-source/`, outside the active Godot project. This avoids importing FBX files whose texture dependencies have not yet been verified. Unity originals remain untouched.
+## Still pending before calling this a complete game
 
-## Compatibility note
+- Verify imported character mesh, skeleton, materials, and animation retargeting in-game
+- Replace the prototype ground/test range with the complete original map and environment
+- Verify weapon attachment, aim alignment, recoil, reload/fire animations, and hit effects
+- Improve bot navigation, cover use, and combat behaviour
+- Add inventory, loot, armor, healing, and complete match/results UI
+- Add safe-zone logic and match progression
+- Multiplayer/team matchmaking is not implemented; current matches are offline only
+- Install and test the generated APK on a physical Android device
 
-Unity scenes, prefabs, MonoBehaviours, Mirror networking, third-party controller components, URP materials, and Unity physics are not directly executable in Godot. Their systems must be recreated and tested. This branch is an incremental port, not an exact completed conversion or release APK.
+## Build and download
 
-## Local smoke-test checklist
+Open the `Godot Android APK` workflow under Actions on the `godot-migration` branch. Download the `LastStand-Android-debug` artifact from a successful run. It is a debug-signed ARM64 APK for testing, not a production release build.
 
-1. Open `GodotPort/project.godot` in Godot 4.3.
-2. Run the project and choose **PLAY PROTOTYPE**.
-3. Check joystick movement, touch-drag camera look, jump, fire, and reload.
-4. Confirm the HUD ammo counter decreases on shots and refills after reload.
-5. Test pause, resume, and return to the main menu.
-6. On Android, install the debug APK generated by the **Godot Android APK** workflow and repeat the touch-control checks.
+## Asset staging
 
-Keyboard controls: WASD to move, Space to jump, F to fire, R to reload. The prototype uses a placeholder capsule player and a stationary training target; it is not yet the complete original battle-royale game.
+The workflow runs `python3 GodotPort/tools/prepare_assets.py` from the repository root. It copies selected source FBX, texture, and audio assets into `GodotPort/assets/` for Godot import. Unity source files are not modified.
 
-## CI note
+## Important compatibility note
 
-This migration branch uses only the Godot validation and Android export workflows. The legacy Unity APK workflow is removed from this branch; the original Unity project files and the separate `main` branch are preserved.
+Unity scenes, prefabs, MonoBehaviours, Mirror networking, Unity physics, and Unity-specific materials do not execute directly in Godot. Those systems must be recreated and validated in Godot. The current branch is a working prototype and incremental port, not an exact completed conversion of every Unity feature.
