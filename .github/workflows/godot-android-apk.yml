@@ -111,6 +111,22 @@ jobs:
         run: |
           set -euo pipefail
           test -s "$GODOT_ANDROID_KEYSTORE_DEBUG_PATH"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          path = Path("GodotPort/export_presets.cfg")
+          data = path.read_text()
+          replacements = {
+              'keystore/debug=""': 'keystore/debug="' + os.environ["GODOT_ANDROID_KEYSTORE_DEBUG_PATH"] + '"',
+              'keystore/debug_user=""': 'keystore/debug_user="' + os.environ["GODOT_ANDROID_KEYSTORE_DEBUG_USER"] + '"',
+              'keystore/debug_password=""': 'keystore/debug_password="' + os.environ["GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD"] + '"',
+          }
+          for old, new in replacements.items():
+              if old not in data:
+                  raise SystemExit("Missing expected Android signing field: " + old)
+              data = data.replace(old, new, 1)
+          path.write_text(data)
+          PY
           mkdir -p GodotPort/build
           godot --headless --verbose --path GodotPort --export-debug "Android" GodotPort/build/LastStand-debug.apk
           test -s GodotPort/build/LastStand-debug.apk
