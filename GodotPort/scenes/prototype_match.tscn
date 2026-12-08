@@ -1,9 +1,10 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/virtual_joystick.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/training_target.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="5"]
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(80, 1, 80)
@@ -158,3 +159,63 @@ offset_right = -166.0
 offset_bottom = -8.0
 text = "FIRE"
 theme_override_font_sizes/font_size = 18
+
+[node name="PauseButton" type="Button" parent="HUD/MobileControls"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -126.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 76.0
+text = "PAUSE"
+
+[node name="PauseOverlay" type="Control" parent="HUD"]
+visible = false
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5")
+
+[node name="Backdrop" type="ColorRect" parent="HUD/PauseOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.02, 0.035, 0.88)
+
+[node name="Center" type="CenterContainer" parent="HUD/PauseOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/PauseOverlay/Center"]
+custom_minimum_size = Vector2(300, 220)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="HUD/PauseOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Title" type="Label" parent="HUD/PauseOverlay/Center/Panel/Content"]
+layout_mode = 2
+text = "PAUSED"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+
+[node name="ResumeButton" type="Button" parent="HUD/PauseOverlay/Center/Panel/Content"]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+text = "RESUME"
+
+[node name="MenuButton" type="Button" parent="HUD/PauseOverlay/Center/Panel/Content"]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+text = "MAIN MENU"
