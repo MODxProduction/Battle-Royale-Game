@@ -49,7 +49,21 @@ jobs:
           sudo mv godot-bin/Godot_v4.3-stable_linux.x86_64 /usr/local/bin/godot
 
       - name: Import project and validate resources
-        run: godot --headless --editor --path GodotPort --quit
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --editor --path GodotPort --quit 2>&1 | tee godot-import.log
+          if grep -E "SCRIPT ERROR|ERROR: Failed to load script|Failed to create an autoload|Cannot export project" godot-import.log; then
+            echo "Godot import reported project or script errors."
+            exit 1
+          fi
 
       - name: Run project headlessly
-        run: godot --headless --path GodotPort --quit-after 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path GodotPort --quit-after 3 2>&1 | tee godot-runtime.log
+          if grep -E "SCRIPT ERROR|ERROR: Failed to load script|Failed to create an autoload" godot-runtime.log; then
+            echo "Godot runtime reported project or script errors."
+            exit 1
+          fi
