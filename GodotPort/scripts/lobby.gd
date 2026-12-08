@@ -1,6 +1,8 @@
 extends Control
 var bot_count := 8
 var difficulty := "NORMAL"
+var weapon := "UMP5"
+var weapon_label: Label
 var count_label: Label
 var difficulty_label: Label
 
@@ -44,10 +46,15 @@ func _ready() -> void:
     _add_button(diff_row, "NORMAL", _set_difficulty.bind("NORMAL"))
     _add_button(diff_row, "HARD", _set_difficulty.bind("HARD"))
     layout.add_child(HSeparator.new())
-    var weapon_label := Label.new()
-    weapon_label.text = "STARTING WEAPON  •  UMP5"
+    weapon_label = Label.new()
+    weapon_label.text = "STARTING WEAPON  •  " + weapon
     weapon_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     layout.add_child(weapon_label)
+    var weapon_row := HBoxContainer.new()
+    layout.add_child(weapon_row)
+    _add_button(weapon_row, "UMP5", _set_weapon.bind("UMP5"))
+    _add_button(weapon_row, "SHOTGUN", _set_weapon.bind("Benelli M4"))
+    _add_button(weapon_row, "SNIPER", _set_weapon.bind("Sniper M82"))
     var start := Button.new()
     start.text = "DEPLOY TO MATCH"
     start.custom_minimum_size = Vector2(0, 54)
@@ -86,8 +93,12 @@ func _set_difficulty(value: String) -> void:
     difficulty = value
     difficulty_label.text = value
 
+func _set_weapon(value: String) -> void:
+    weapon = value
+    weapon_label.text = "STARTING WEAPON  •  " + weapon
+
 func _start_match() -> void:
     GameSession.bot_count = bot_count
     GameSession.bot_difficulty = difficulty
-    GameSession.selected_weapon = "UMP5"
+    GameSession.selected_weapon = weapon
     get_tree().change_scene_to_file("res://scenes/prototype_match.tscn")
