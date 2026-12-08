@@ -20,7 +20,7 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -33,11 +33,20 @@ jobs:
           packages: platform-tools
           accept-android-sdk-licenses: true
 
-      - name: Install Android SDK packages
+      - name: Install Android export dependencies
+        shell: bash
         run: |
-          sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
+          set -euo pipefail
+          sdkmanager --install \
+            "platforms;android-34" \
+            "build-tools;34.0.0" \
+            "ndk;23.2.8568313" \
+            "cmake;3.10.2.4988404"
           test -d "$ANDROID_HOME/platforms/android-34"
           test -d "$ANDROID_HOME/build-tools/34.0.0"
+          test -d "$ANDROID_HOME/ndk/23.2.8568313"
+          test -d "$ANDROID_HOME/cmake/3.10.2.4988404"
+          test -x "$ANDROID_HOME/platform-tools/adb"
 
       - name: Stage selected original game assets
         run: python3 GodotPort/tools/prepare_assets.py
@@ -58,7 +67,7 @@ jobs:
           TEMPLATE_SOURCE="$(find "$RUNNER_TEMP/godot-templates" -type f -name android_debug.apk -print -quit)"
           if [ -z "$TEMPLATE_SOURCE" ]; then
             echo "Godot Android debug export template was not found in the archive."
-            find "$RUNNER_TEMP/godot-templates" -maxdepth 3 -type f -print
+            find "$RUNNER_TEMP/godot-templates" -maxdepth 4 -type f -print
             exit 1
           fi
           TEMPLATE_DIR="$(dirname "$TEMPLATE_SOURCE")"
@@ -72,10 +81,16 @@ jobs:
 
       - name: Create temporary debug signing key
         run: |
-          keytool -genkeypair -v -keystore "$RUNNER_TEMP/laststand-debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/laststand-debug.keystore" \
+            -storepass android -alias androiddebugkey -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Configure Godot Android SDK paths
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p "$HOME/.config/godot"
           cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
           [gd_resource type="EditorSettings" format=3]
@@ -92,10 +107,15 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/laststand-debug.keystore
           GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        shell: bash
         run: |
+          set -euo pipefail
+          test -s "$GODOT_ANDROID_KEYSTORE_DEBUG_PATH"
           mkdir -p GodotPort/build
-          godot --headless --path GodotPort --export-debug "Android" GodotPort/build/LastStand-debug.apk
+          godot --headless --verbose --path GodotPort --export-debug "Android" GodotPort/build/LastStand-debug.apk
           test -s GodotPort/build/LastStand-debug.apk
+          file GodotPort/build/LastStand-debug.apk
+          sha256sum GodotPort/build/LastStand-debug.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
