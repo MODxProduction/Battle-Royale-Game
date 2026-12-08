@@ -14,6 +14,7 @@ signal player_knocked_out
 @export var reload_duration: float = 1.35
 @export var fire_interval: float = 0.14
 @export var shot_damage: int = 25
+@onready var character_visual: Node3D = $CharacterVisual
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
 @onready var joystick: Control = get_node_or_null("../HUD/MobileControls/Joystick")
@@ -34,6 +35,22 @@ func _ready() -> void:
     if body_mesh:
         body_mesh.visible = false
     current_health = maximum_health
+    match String(GameSession.selected_weapon):
+        "Benelli M4":
+            magazine_size = 8
+            starting_reserve_ammo = 40
+            shot_damage = 52
+            fire_interval = 0.72
+        "Sniper M82":
+            magazine_size = 5
+            starting_reserve_ammo = 25
+            shot_damage = 95
+            fire_interval = 1.15
+        _:
+            magazine_size = 30
+            starting_reserve_ammo = 120
+            shot_damage = 25
+            fire_interval = 0.14
     magazine_ammo = magazine_size
     reserve_ammo = starting_reserve_ammo
     if joystick and joystick.has_signal("value_changed"):
@@ -72,6 +89,8 @@ func _physics_process(delta: float) -> void:
         reload_weapon()
 
     move_and_slide()
+    if character_visual and character_visual.has_method("play_state"):
+        character_visual.play_state("run" if direction.length_squared() > 0.01 else "idle")
 
 func _unhandled_input(event: InputEvent) -> void:
     var is_key_repeat := event is InputEventKey and (event as InputEventKey).echo
