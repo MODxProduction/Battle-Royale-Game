@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/virtual_joystick.gd" id="2"]
@@ -6,6 +6,9 @@
 [ext_resource type="Script" path="res://scripts/training_target.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/pause_menu.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/game_hud.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/original_character.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/weapon_mount.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/bot_spawner.gd" id="9"]
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(80, 1, 80)
@@ -74,6 +77,15 @@ spring_length = 5.0
 [node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D"]
 current = true
 
+[node name="CharacterVisual" type="Node3D" parent="Player"]
+script = ExtResource("7")
+
+[node name="WeaponMount" type="Node3D" parent="Player/CharacterVisual"]
+script = ExtResource("8")
+
+[node name="BotSpawner" type="Node3D" parent="."]
+script = ExtResource("9")
+
 [node name="TrainingTarget" type="StaticBody3D" parent="."]
 position = Vector3(0, 1.2, -14)
 script = ExtResource("4")
@@ -127,7 +139,7 @@ offset_top = 70.0
 offset_right = 340.0
 offset_bottom = 96.0
 theme_override_font_sizes/font_size = 16
-text = "LAST STAND  |  TEST RANGE"
+text = "BOTS ALIVE: 0"
 
 [node name="MobileControls" type="Control" parent="HUD"]
 anchors_preset = 15
