@@ -12,7 +12,7 @@ The original Unity source remains intact at the repository root. The replacement
 - [x] Training-range target for basic interaction testing
 - [x] Mobile pause button, pause overlay, resume, and return-to-main-menu flow
 - [x] Automated headless project validation
-- [x] Selected original FBX and audio source assets staged by a helper script
+- [x] Neutral character and audio source references staged outside the active Godot project
 - [x] Android debug APK workflow with generated temporary signing key
 
 ## Migration still in progress
@@ -27,7 +27,7 @@ The original Unity source remains intact at the repository root. The replacement
 
 ## Asset handling
 
-Run `python3 GodotPort/tools/prepare_assets.py` from the repository root. It copies a small, explicit set of original FBX/audio files into `GodotPort/assets/source_imports` without modifying or moving the Unity originals. The source models still need their imports, materials, skeletons, and animations checked inside Godot before use.
+Run `python3 GodotPort/tools/prepare_assets.py` from the repository root. It copies the neutral character source and menu/game audio into `.godot-migration-source/`, outside the active Godot project. This avoids importing FBX files whose texture dependencies have not yet been verified. Unity originals remain untouched. A source model should only be moved into `GodotPort/assets/` after its materials, textures, skeleton, and animations have been checked.
 
 ## Compatibility note
 
