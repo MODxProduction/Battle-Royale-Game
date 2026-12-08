@@ -22,7 +22,10 @@ jobs:
         with:
           sparse-checkout: |
             GodotPort/
+            Assets/Scenes/
+            Assets/Forest/
             Assets/Audio/Music/
+            Assets/Other Packs/World Environment Packs/Flooded_Grounds/
             Assets/Other Packs/Julhiecio TPS Controller/Demos/Models/Characters/JU Mannequin/
             Assets/Other Packs/Julhiecio TPS Controller/Demos/Models/Items/Weapons Models/Guns/UMP/
             Assets/Other Packs/Julhiecio TPS Controller/Demos/Models/Items/Weapons Models/Guns/Shotgun/
@@ -61,8 +64,10 @@ jobs:
           test -d "$ANDROID_HOME/cmake/3.10.2.4988404"
           test -x "$ANDROID_HOME/platform-tools/adb"
 
-      - name: Stage selected original game assets
-        run: python3 GodotPort/tools/prepare_assets.py
+      - name: Audit original Unity scenes and stage supported assets
+        run: |
+          python3 GodotPort/tools/prepare_assets.py
+          python3 GodotPort/tools/audit_original_scene.py
 
       - name: Install Godot 4.3 and Android export templates
         shell: bash
