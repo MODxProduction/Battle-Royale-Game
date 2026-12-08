@@ -1,8 +1,8 @@
-; Last Stand - Godot 4 migration project
+; MODx OLD FF - Godot 4 Android port
 config_version=5
 
 [application]
-config/name="Last Stand: Co-op Survival Shooter"
+config/name="MODx OLD FF"
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
